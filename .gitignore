@@ -1,0 +1,23 @@
+# LaTeX generated files
+*.aux
+*.bbl
+*.pdf
+
+# Java/Spring Boot
+demo/demo/target/
+demo/demo/.mvn/
+demo/demo/mvnw
+demo/demo/mvnw.cmd
+*.class
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# GitLab CI (if not needed)
+.gitlab-ci.yml

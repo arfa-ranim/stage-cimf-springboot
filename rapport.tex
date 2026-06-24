@@ -1,0 +1,1206 @@
+\documentclass[a4paper,12pt]{report}
+%report → used for long academic documents with chapters.
+%pt font size
+% ================= PACKAGES =================
+\usepackage{graphicx}
+\usepackage{float}
+
+\usepackage[utf8]{inputenc}
+% authorize l'accent et UTF-8 (Unicode Transformation Format—8-bit)
+\usepackage[T1]{fontenc}
+% It improves the display and encoding of fonts in the generated PDF (thassin il ktiba en generale )
+\usepackage[french]{babel}
+%adapts the document to French language conventions ex : Chapter → Chapitre / Contents → Table des matières
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+%Controls page margins
+\usepackage{setspace}
+\onehalfspacing
+% spacing between lines x1.
+
+\usepackage{tocloft}
+\usepackage{caption}
+\setcounter{secnumdepth}{3}
+
+\setlength{\cftbeforetoctitleskip}{10pt}
+\setlength{\cftaftertoctitleskip}{10pt}
+\setlength{\cftbeforefigskip}{5pt}
+\setlength{\cftbeforetabskip}{5pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+% personalize headers (lhead / rhead / cfoot)
+\fancyhf{}
+\lhead{Rapport de Stage - Centre Informatique du Ministère des Finances (CIMF)}
+\rhead{GLSI 2}
+\cfoot{\thepage}
+
+\setlength{\headheight}{15pt}
+%header spacing 15pt
+\addtolength{\topmargin}{-2pt}
+%adjust page layout
+\PassOptionsToPackage{hidelinks}{hyperref}
+%This removes colored boxes around link
+\usepackage{hyperref}
+%Creates clickable links in the PDF - ex syntax : \url{http://www.cimf.tn}
+\begin{document}
+
+% ================= PAGE DE TITRE =================
+\begin{titlepage}
+% pour cree "cover page "
+\thispagestyle{empty} % 
+\centering
+
+\vspace*{2cm}
+%pushes the text downward by 2 cm.
+{\Huge \textbf{Rapport de Stage - 2ème année du licence en genie logiciel et systeme d'information}}\\[1cm]
+% // means new line and [cm]= adds n cm spacing after the line
+{\Large GLSI - Polytech INTL}\\[2cm]
+% \Huge  et \Large  for font seizing 
+\textbf{Centre Informatique du Ministère des Finances (CIMF)}\\
+%\textbf -> bold text
+\url{http://www.cimf.tn}\\[2cm]
+
+\vfill 
+%Adds a flexible vertical space.
+\textbf{Période :} 6 semaines\\
+\textbf{Début du stage :} Vendredi 15 mai 2026\\[1cm]
+
+\textbf{Étudiante :} Ranim Arfa\\
+
+\end{titlepage}
+
+\setcounter{page}{1}
+
+\tableofcontents
+\newpage
+
+\listoffigures
+\newpage
+
+\listoftables
+\newpage
+% ================= INTRODUCTION GÉNÉRALE =================
+\chapter*{Introduction Générale}
+\addcontentsline{toc}{chapter}{Introduction Générale}
+\markboth{Introduction Générale}{}
+
+Dans le cadre de notre deuxième année du cycle d’ingénierie en Génie Logiciel et Systèmes d’Information (GLSI) à Polytech INTL, nous réalisons un stage d’initiation au sein du Centre Informatique du Ministère des Finances (CIMF). 
+
+Ce stage représente une étape importante dans notre parcours académique puisqu’il nous permet de découvrir l’environnement professionnel, d’observer les méthodes de travail adoptées dans une structure publique et de mieux comprendre les technologies utilisées dans le domaine des systèmes d’information.
+
+Le Centre Informatique du Ministère des Finances joue un rôle essentiel dans la modernisation de l’administration financière tunisienne. Il assure le développement, la maintenance et l’exploitation de plusieurs systèmes d’information stratégiques destinés à la gestion des finances publiques, des procédures budgétaires, des services fiscaux ainsi que des plateformes numériques mises à disposition des citoyens et des administrations.
+
+L’objectif de ce rapport est de présenter l’organisme d’accueil, son organisation ainsi que les principaux systèmes d’information qu’il développe et exploite. Il vise également à introduire les principales méthodologies, technologies et architectures utilisées dans les environnements modernes de développement logiciel.
+
+
+% non ordered list and enumerate for ordered list
+
+% ================= CHAPITRE 1 =================
+\chapter{Présentation de l’organisme d'accueil}
+
+\textbf{Introduction}
+Le secteur des technologies de l’information occupe aujourd’hui une place centrale dans la modernisation des administrations publiques. Dans ce contexte, le Centre Informatique du Ministère des Finances (CIMF) constitue un acteur majeur dans le développement et la gestion des systèmes d’information financiers de l’État tunisien.
+
+\section{Présentation générale du CIMF}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.35\textwidth]{images/logo_cimf.png}
+\caption{Logo du Centre Informatique du Ministère des Finances}
+\end{figure}
+
+Le Centre Informatique du Ministère des Finances (CIMF) est un établissement public tunisien placé sous la tutelle du Ministère des Finances.
+
+Créé dans le cadre de la modernisation de l’administration publique, il a pour mission principale de concevoir, développer, exploiter et maintenir les systèmes d’information stratégiques utilisés par les différentes structures financières de l’État.
+
+Le CIMF joue un rôle essentiel dans la transformation numérique des services publics à travers la mise en place de plateformes informatiques destinées à la gestion budgétaire, fiscale, douanière et financière.
+
+Parmi les principaux systèmes développés par le centre figurent ADEB, AMED, RAFIC, SINDA, SIADE, SADEC et GEDE.
+
+Les informations officielles sont disponibles sur le site du CIMF :
+\url{http://www.cimf.tn}
+
+\subsection{Organisation du CIMF}
+
+Le Centre Informatique du Ministère des Finances est organisé autour de plusieurs structures spécialisées permettant d’assurer le développement, l’exploitation et la sécurisation des systèmes d’information nationaux.
+
+Les principales unités du centre sont :
+
+\begin{itemize}
+\item Direction du développement des systèmes d’information ;
+\item Direction des infrastructures et réseaux ;
+\item Direction des bases de données ;
+\item Direction de la sécurité informatique ;
+\item Direction de l’exploitation et de la maintenance ;
+\item Support technique et assistance aux utilisateurs.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{6cm}|p{8cm}|}
+\hline
+\textbf{Structure} & \textbf{Mission principale} \\
+\hline
+Développement & Conception et réalisation des applications \\
+\hline
+Administration BD & Gestion et maintenance des bases de données \\
+\hline
+Réseaux et Systèmes & Gestion des serveurs et infrastructures \\
+\hline
+Sécurité Informatique & Protection des systèmes et des données \\
+\hline
+Exploitation & Suivi du fonctionnement des applications nationales \\
+\hline
+Support Technique & Assistance des utilisateurs \\
+\hline
+\end{tabular}
+\caption{Organisation fonctionnelle du CIMF}
+\end{table}
+
+Le Centre est composé de plusieurs unités spécialisées :
+\begin{itemize}
+    \item Les équipes de développement logiciel 
+    \item Les équipes d’administration des bases de données 
+    \item Les équipes réseaux et systèmes 
+    \item Les équipes de maintenance et de support technique 
+    \item Les équipes chargées de la sécurité informatique 
+    \item Les responsables du suivi et de l’exploitation des applications nationales.
+\end{itemize}
+
+\subsection{Missions principales}
+Le CIMF assure le développement et la maintenance des systèmes d’information, la gestion des bases de données nationales, la sécurisation des systèmes, la modernisation des services numériques et la mise en place de plateformes de téléservices.
+\textbf{Objectif du stage :}  
+L’objectif de ce stage est de perfectionner mes compétences sur le plan professionnel, notamment dans le domaine du développement des systèmes d’information, et de découvrir le fonctionnement d’un environnement de travail en entreprise.
+
+\subsection{Les systèmes d’information développés par le CIMF}
+
+Le Centre Informatique du Ministère des Finances (CIMF) développe et exploite plusieurs systèmes d’information stratégiques qui couvrent les différents domaines de la gestion financière publique.
+
+\subsubsection{Systèmes décisionnels}
+
+Certains systèmes développés par le CIMF sont orientés vers l’aide à la décision et l’analyse des données financières et fiscales.
+
+\begin{itemize}
+    \item \textbf{SADEC (Système d’Aide à la Décision et à l’Encadrement du Contrôle Fiscal)} : système utilisé pour le traitement et le suivi de certaines opérations administratives et financières. Il améliore la circulation de l’information et l’efficacité des procédures internes. Il est considéré comme un système d’aide à la décision dans le domaine du contrôle fiscal.
+
+    \item \textbf{RAFIC (Rationalisation de l’Action Fiscale et Comptable)} : système dédié à la gestion fiscale et comptable, permettant la centralisation et le suivi des opérations liées aux contribuables et aux recettes publiques. Il possède également des fonctionnalités d’analyse et de reporting contribuant au processus décisionnel.
+\end{itemize}
+
+\subsubsection{Système d'information Système d’Information Douanier Automatisé (SINDA)}
+
+Le système \textbf{SINDA} (Système d’Information Douanier Automatisé) est une plateforme nationale de gestion des opérations douanières.
+
+Il couvre l’ensemble des procédures douanières, depuis l’arrivée des marchandises jusqu’à leur dédouanement.
+
+\textbf{Principales fonctionnalités :}
+\begin{itemize}
+    \item Gestion des déclarations en douane 
+    \item Contrôle des importations et exportations 
+    \item Gestion des régimes douaniers (admission temporaire, entrepôts, transit) 
+    \item Suivi du contentieux douanier 
+    \item Échange de données avec les partenaires externes.
+\end{itemize}
+
+SINDA permet de simplifier et sécuriser les procédures douanières tout en améliorant leur efficacité.
+
+\subsubsection{Système d'information Système d’Information de l’Administration de la Dette Extérieure (SIADE)}
+
+Le système \textbf{SIADE} (Système Informatique de l’Administration de la Dette Extérieure) est une plateforme de gestion de la dette publique extérieure.
+
+Il assure le suivi complet des emprunts contractés par l'État et les organismes publics.
+
+\textbf{Principales fonctionnalités :}
+\begin{itemize}
+    \item Gestion des accords de prêts 
+    \item Suivi des tirages et des remboursements 
+    \item Établissement des échéanciers de dette 
+    \item Production de tableaux de bord et d’indicateurs de dette 
+    \item Simulation et analyse de la situation d’endettement.
+\end{itemize}
+
+SIADE permet une meilleure visibilité et un suivi en temps réel de la dette extérieure.
+
+\subsubsection{Système d'information Aide à la Préparation du Budget de l’État (AMED)}
+
+Le système \textbf{AMED} (Aide à la Préparation du Budget de l'État) est une plateforme dédiée à la préparation, la planification et l'élaboration du budget de l'État tunisien.
+
+AMED intervient en amont du cycle budgétaire et constitue un outil stratégique pour le Ministère des Finances.
+
+\textbf{Principales missions :}
+\begin{itemize}
+    \item Préparation du projet de loi de finances 
+    \item Collecte et consolidation des besoins budgétaires des ministères 
+    \item Élaboration des documents budgétaires officiels 
+    \item Transmission des données vers le système ADEB pour l’exécution du budget.
+\end{itemize}
+
+AMED joue donc un rôle central dans la phase de planification budgétaire et assure la cohérence entre prévision et exécution.
+
+\subsubsection{Système d'information Gestion Électronique des Documents Enregistrés (GEDE)}
+
+Le système \textbf{GEDE} (Gestion Électronique des Documents Enregistrés) est une plateforme de dématérialisation et d’archivage électronique des documents administratifs.
+
+\textbf{Objectifs principaux :}
+\begin{itemize}
+    \item Dématérialiser les documents administratifs 
+    \item Sécuriser et préserver les archives officielles 
+    \item Faciliter la recherche et la consultation des documents 
+    \item Réduire l'utilisation du papier dans l'administration.
+\end{itemize}
+
+GEDE contribue à la modernisation de l'administration en améliorant l'accès à l'information et la gestion documentaire.
+
+\subsubsection{Système d'information Aide à la Décision Budgétaire (ADEB)}
+
+Le système \textbf{ADEB} (Aide à la Décision Budgétaire) est l’un des principaux systèmes d’information développés et exploités par le Centre Informatique du Ministère des Finances (CIMF).
+
+Il constitue une plateforme nationale dédiée à la gestion, au suivi et au contrôle de l’exécution du budget de l’État tunisien. Ce système permet d’assurer la gestion complète de la chaîne des dépenses publiques, depuis l’ouverture des crédits budgétaires jusqu’à l’ordonnancement et au paiement des dépenses.
+
+ADEB est utilisé par les différents acteurs intervenant dans la gestion budgétaire, notamment les ministères, les ordonnateurs, les contrôleurs des dépenses publiques, les comptables publics ainsi que les responsables financiers.
+
+\subsubsection{Impact du système ADEB}
+
+Le système ADEB contribue fortement à la modernisation de l’administration financière tunisienne.
+
+Ses principaux avantages sont :
+
+\begin{itemize}
+\item Une meilleure transparence dans la gestion des dépenses publiques ;
+\item Une réduction des délais administratifs ;
+\item Une amélioration du contrôle budgétaire ;
+\item Une centralisation des données financières ;
+\item Une meilleure coordination entre les différents intervenants ;
+\item Une disponibilité permanente des informations budgétaires.
+\end{itemize}
+
+\subsubsection{Schéma simplifié du fonctionnement d’ADEB}
+
+\begin{figure}[H]
+\centering
+\fbox{
+\begin{minipage}{0.8\textwidth}
+\centering
+Ministères et Administrations\\
+$\downarrow$\\
+ADEB\\
+$\downarrow$\\
+Contrôle Budgétaire\\
+$\downarrow$\\
+Ordonnancement\\
+$\downarrow$\\
+Paiement
+\end{minipage}
+}
+\caption{Cycle simplifié de traitement des dépenses dans ADEB}
+\end{figure}
+
+\subsubsection{Tableau récapitulatif}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|p{4cm}|p{9cm}|}
+\hline
+\textbf{Élément} & \textbf{Description} \\
+\hline
+Nom du système & Aide à la Décision Budgétaire (ADEB) \\
+\hline
+Signification & Aide à la Décision Budgétaire \\
+\hline
+Organisme & Ministère des Finances / CIMF \\
+\hline
+Domaine & Gestion budgétaire de l'État \\
+\hline
+Utilisateurs & Ministères, ordonnateurs, comptables publics \\
+\hline
+Fonction principale & Suivi et exécution des dépenses publiques \\
+\hline
+Base de données & Centralisée \\
+\hline
+Objectif principal & Contrôle et suivi du budget de l'État \\
+\hline
+\end{tabular}
+\caption{Présentation générale du système Aide à la Décision Budgétaire (ADEB)}
+\end{table}
+
+\subsubsection{Services en ligne}
+
+Le Centre Informatique du Ministère des Finances (CIMF) a développé une plateforme numérique centralisée appelée \textbf{Jibaya} (\url{https://jibaya.tn}) permettant la dématérialisation de plusieurs services administratifs liés aux finances publiques.
+
+Cette plateforme vise à simplifier les démarches des citoyens ainsi que des entreprises en réduisant les déplacements physiques et en améliorant la rapidité de traitement des opérations fiscales.
+
+Les principaux services disponibles sont :
+
+\begin{itemize}
+    \item \textbf{Télédéclaration des impôts} : permet aux contribuables de déclarer leurs revenus et obligations fiscales en ligne de manière sécurisée 
+    
+    \item \textbf{Paiement électronique} : permet de régler les impôts et taxes via des moyens de paiement numériques sans se déplacer 
+    
+    \item \textbf{Télé-amende} : permet la consultation et le paiement des amendes administratives en ligne 
+    
+    \item \textbf{Timbres fiscaux électroniques} : permet l’achat et l’utilisation de timbres fiscaux dématérialisés pour les documents officiels 
+    
+    \item \textbf{Taxes de circulation} : permet le paiement en ligne des taxes liées aux véhicules 
+    
+    \item \textbf{Suivi des dossiers fiscaux} : permet aux usagers de consulter l’état d’avancement de leurs demandes administratives.
+\end{itemize}
+
+Ces services participent activement à la modernisation de l’administration tunisienne en favorisant la transparence, la rapidité et l’accessibilité des services publics.
+
+
+% ================= CHAPITRE 2 =================
+\chapter{Technologies, méthodologies et architectures logicielles}
+
+\textbf{Introduction}
+Le développement des applications modernes repose sur l’utilisation de méthodologies structurées, d’architectures adaptées et de technologies performantes. Ce chapitre présente les concepts fondamentaux utilisés dans les environnements professionnels de développement logiciel.
+
+\section{Cycle de vie d’un projet logiciel}
+
+Le cycle de vie d’un projet logiciel (ou \textbf{Software Development Life Cycle - SDLC}) représente l’ensemble des étapes structurées permettant de concevoir, développer, tester, déployer et maintenir une application logicielle.
+
+Il permet d’assurer une meilleure organisation du projet, une réduction des risques, ainsi qu’un contrôle de la qualité à chaque étape du développement.
+
+Dans un contexte professionnel, ce cycle est essentiel pour garantir la traçabilité des exigences et la réussite du projet dans les délais et avec les ressources prévues.
+
+Le cycle de vie d’un projet logiciel comprend généralement les phases suivantes :
+
+\begin{enumerate}
+    \item \textbf{Analyse des besoins} :  
+    Cette phase consiste à recueillir, analyser et formaliser les besoins des utilisateurs et des parties prenantes. Elle permet de définir clairement les objectifs du système ainsi que ses contraintes fonctionnelles et techniques.
+
+    \item \textbf{Conception} :  
+    Durant cette étape, l’architecture globale du système est définie. Cela inclut la conception de la base de données, des interfaces, ainsi que la modélisation UML (diagrammes de classes, de cas d’utilisation, de séquence, etc.).
+
+    \item \textbf{Développement} :  
+    C’est la phase d’implémentation où les développeurs traduisent les spécifications en code source à l’aide des langages de programmation et frameworks appropriés.
+
+    \item \textbf{Tests} :  
+    Cette étape vise à vérifier que le logiciel fonctionne correctement et répond aux exigences initiales. Elle inclut les tests unitaires, tests d’intégration et tests fonctionnels afin de détecter et corriger les anomalies.
+
+    \item \textbf{Déploiement} :  
+    Le système est mis en production et rendu accessible aux utilisateurs finaux. Cette phase peut inclure la configuration des serveurs et l’installation des environnements nécessaires.
+
+    \item \textbf{Maintenance} :  
+    Après le déploiement, le logiciel continue d’évoluer. Cette phase comprend la correction des bugs, l’optimisation des performances et l’ajout de nouvelles fonctionnalités selon les besoins.
+\end{enumerate}
+
+\textbf{Remarque :}  
+Dans les projets modernes, ce cycle peut être adapté selon différentes méthodologies (Agile, Scrum, DevOps), permettant une approche plus itérative et flexible du développement logiciel.
+
+\begin{figure}[H]
+
+\centering
+
+\includegraphics[width=0.8\textwidth]{images/cycle_vie.png}
+
+\caption{Cycle de vie classique d’un projet logiciel}
+
+\label{fig:cycle_vie}
+
+\end{figure}
+
+\section{Méthodologies de développement logiciel}
+
+Dans les environnements professionnels modernes, le développement des applications informatiques suit des méthodologies permettant d'améliorer l'organisation du travail, la qualité des livrables et le respect des délais.
+
+Parmi les méthodologies les plus utilisées figurent les méthodes classiques ainsi que les méthodes agiles.
+
+% ===================== 2.2.1 =====================
+\subsection{Méthode classique (Cycle en V)}
+
+\textbf{Définition des principales méthodes classiques :}
+
+Dans les méthodes de développement dites "classiques", on retrouve plusieurs modèles :
+
+\begin{itemize}
+    \item \textbf{Modèle en cascade (Waterfall)} : modèle linéaire où chaque phase est réalisée une seule fois dans un ordre strict (analyse → conception → développement → tests → maintenance).
+    
+    \item \textbf{Modèle en V} : extension du modèle en cascade où chaque phase de développement correspond à une phase de test associée.
+
+    \item \textbf{Modèle incrémental} : développement du système par ajouts successifs de fonctionnalités sous forme de versions.
+
+    \item \textbf{Modèle en spirale} : modèle itératif basé sur la gestion des risques et la répétition des cycles de développement.
+\end{itemize}
+
+\vspace{0.5cm}
+
+\textbf{Exemple : Cycle en V}
+
+Le cycle en V est une méthodologie séquentielle dans laquelle chaque phase du développement possède une phase de validation correspondante.
+
+Les principales étapes sont :
+\begin{enumerate}
+\item Analyse des besoins
+\item Conception
+\item Développement
+\item Tests unitaires
+\item Tests d’intégration
+\item Validation
+\item Maintenance
+\end{enumerate}
+
+Cette approche est particulièrement adaptée aux projets dont les besoins sont clairement définis dès le départ.
+% ===================== 2.2.2 =====================
+\subsection{Méthodologie Agile}
+
+La méthodologie Agile est une approche de développement logiciel itérative et incrémentale qui privilégie la collaboration, la flexibilité et l’amélioration continue.
+
+Elle est formalisée en 2001 par le \textbf{Manifeste Agile} qui repose sur quatre valeurs fondamentales :
+\begin{itemize}
+    \item Les individus et leurs interactions plus que les processus et les outils
+    \item Un logiciel fonctionnel plus qu’une documentation exhaustive
+    \item La collaboration avec le client plus que la négociation contractuelle
+    \item L’adaptation au changement plus que le suivi d’un plan initial
+\end{itemize}
+
+Agile permet une meilleure réactivité face aux évolutions des besoins, une livraison progressive de fonctionnalités et une réduction des risques projet.
+
+% ===================== Scrum =====================
+\subsubsection{Framework Scrum}
+
+Scrum est le framework Agile le plus utilisé dans le monde. Il fournit une structure légère permettant de gérer des projets complexes tout en maintenant une grande flexibilité et une livraison progressive des fonctionnalités.
+
+Scrum repose sur trois piliers fondamentaux :
+
+\begin{itemize}
+    \item \textbf{Transparence} : toutes les informations du projet doivent être visibles et compréhensibles par l’équipe
+    \item \textbf{Inspection} : vérification régulière de l’avancement du projet afin d’identifier les problèmes
+    \item \textbf{Adaptation} : ajustement rapide du processus et des priorités en fonction des retours
+\end{itemize}
+
+Scrum organise le travail en cycles courts appelés \textbf{Sprints}, généralement d’une durée de 1 à 4 semaines. Chaque sprint permet de livrer une partie fonctionnelle du produit.
+
+\subsubsection{Rôles dans Scrum}
+
+Scrum définit trois rôles principaux :
+
+\begin{itemize}
+    \item \textbf{Product Owner} : responsable de la définition des besoins et de la priorisation du backlog produit
+    \item \textbf{Scrum Master} : garantit le respect de la méthode Scrum et aide l’équipe à surmonter les obstacles
+    \item \textbf{Équipe de développement} : responsable de la réalisation technique des fonctionnalités
+\end{itemize}
+
+\subsubsection{Événements Scrum}
+
+Le framework Scrum repose sur plusieurs événements clés :
+
+\begin{itemize}
+    \item \textbf{Sprint Planning} : planification des tâches à réaliser dans le sprint
+    \item \textbf{Daily Scrum} : réunion quotidienne pour suivre l’avancement
+    \item \textbf{Sprint Review} : présentation du travail réalisé
+    \item \textbf{Sprint Retrospective} : amélioration du processus pour le sprint suivant
+\end{itemize}
+
+\subsubsection{Exemple d’application de Scrum}
+
+Pour mieux illustrer l’utilisation du framework Scrum, prenons l’exemple d’un projet de développement d’une application de gestion des étudiants.
+
+Le projet est découpé en plusieurs \textbf{sprints} de deux semaines. Chaque sprint permet de livrer une partie fonctionnelle du système.
+
+\textbf{Exemple de Sprint 1 :}
+
+\begin{itemize}
+    \item \textbf{Sprint Goal :} Mettre en place l’authentification des utilisateurs
+    \item \textbf{Product Backlog :}
+    \begin{itemize}
+        \item Création de la base de données utilisateurs
+        \item Développement du module d’inscription
+        \item Développement du module de connexion
+        \item Mise en place de la sécurité (Spring Security)
+    \end{itemize}
+\end{itemize}
+
+\textbf{Répartition des rôles Scrum :}
+\begin{itemize}
+    \item \textbf{Product Owner :} définit les besoins fonctionnels du système
+    \item \textbf{Scrum Master :} garantit le bon déroulement du sprint
+    \item \textbf{Équipe de développement :} réalise les tâches techniques
+\end{itemize}
+
+À la fin du sprint, une version fonctionnelle de l’authentification est livrée et présentée lors de la \textbf{Sprint Review}. Les améliorations sont ensuite prises en compte dans le sprint suivant.
+
+\subsubsection{Avantages de Scrum}
+
+L'utilisation de Scrum présente plusieurs avantages :
+
+\begin{itemize}
+    \item Amélioration de la collaboration entre les membres de l'équipe
+    \item Détection rapide des problèmes
+    \item Livraison progressive des fonctionnalités
+    \item Adaptation facile aux changements
+    \item Meilleure satisfaction des utilisateurs
+\end{itemize}
+
+
+%  ordered list
+\section{Le langage UML}
+UML est un langage de modélisation standardisé utilisé pour concevoir des systèmes logiciels \cite{ref17}.
+UML (Unified Modeling Language) est un langage de modélisation graphique normalisé utilisé pour analyser, concevoir et documenter les systèmes informatiques.
+
+Il permet aux analystes, concepteurs et développeurs de représenter visuellement les différentes composantes d’un système avant sa phase d’implémentation.
+
+L’objectif principal d’UML est de faciliter la compréhension du système et d’améliorer la communication entre les différents intervenants d’un projet logiciel.
+
+Grâce à ses différents diagrammes, UML permet de représenter aussi bien la structure statique d’une application que son comportement dynamique.
+
+Les diagrammes UML sont largement utilisés dans les projets de développement logiciel afin de réduire les erreurs de conception et d'assurer une meilleure qualité du système développé.
+
+\section{Principaux diagrammes UML}
+
+
+
+\subsection{Diagramme de cas d’utilisation}
+
+
+
+Le diagramme de cas d’utilisation permet d’identifier les fonctionnalités offertes par le système ainsi que les acteurs qui interagissent avec celui-ci.
+
+
+
+Il constitue généralement la première étape de modélisation puisqu’il permet de définir les besoins fonctionnels du système.
+
+
+
+\begin{figure}[H]
+
+\centering
+
+\includegraphics[width=0.85\textwidth]{images/usecase_example.png}
+
+\caption{Exemple de diagramme de cas d'utilisation}
+
+\end{figure}
+
+\section{Maquette de l’interface utilisateur (UI/UX)}
+
+
+
+Dans le processus de développement des applications modernes, la conception de l’interface utilisateur (UI) et de l’expérience utilisateur (UX) constitue une étape essentielle. Elle intervient généralement après l’analyse des besoins et avant la phase de développement.
+
+
+
+Cette étape permet de visualiser le futur système avant son implémentation, d’identifier les problèmes d’ergonomie et de valider les besoins fonctionnels avec les parties prenantes.
+
+
+
+Pour réaliser cette conception, plusieurs outils de maquettage et de prototypage sont utilisés dans l’industrie, tels que :
+
+\begin{itemize}
+
+    \item Adobe XD
+
+    \item Figma
+
+    \item Sketch
+
+    \item Balsamiq
+
+\end{itemize}
+
+
+
+Parmi ces outils, \textbf{Figma} est l’un des plus utilisés grâce à sa simplicité, sa puissance et surtout sa nature collaborative.
+
+
+
+\subsection{Figma comme outil de conception}
+
+
+
+Figma est un outil de conception d’interface utilisateur collaboratif qui permet de créer des maquettes, des prototypes interactifs et des design systems en ligne.
+
+
+
+Contrairement aux outils traditionnels installés localement, Figma fonctionne directement sur le navigateur, ce qui facilite le travail en équipe en temps réel.
+
+
+
+\textbf{Figma est utilisé pour :}
+
+\begin{itemize}
+
+    \item Concevoir les interfaces utilisateur (UI)
+
+    \item Définir l’expérience utilisateur (UX)
+
+    \item Créer des prototypes interactifs
+
+    \item Faciliter la communication entre designers et développeurs
+
+\end{itemize}
+
+
+
+\subsection{Exemple de maquette}
+
+
+
+\begin{figure}[H]
+
+\centering
+
+\includegraphics[width=0.8\textwidth]{images/figma_mockup.png}
+
+\caption{Maquette de l’interface réalisée avec Figma}
+
+\end{figure}
+
+\subsection{Diagramme de classes}
+
+Le diagramme de classes représente la structure statique du système.
+
+Il décrit les différentes classes, leurs attributs, leurs méthodes ainsi que les relations existantes entre elles (association, héritage, agrégation, composition).
+
+Ce diagramme constitue la base de la conception orientée objet.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{images/class_diagram.png}
+\caption{Exemple de diagramme de classes}
+\end{figure}
+
+\subsection{Diagramme de séquence}
+
+Le diagramme de séquence permet de représenter les interactions entre les objets du système selon un ordre chronologique.
+
+Il montre comment les messages sont échangés entre les différents composants afin de réaliser une fonctionnalité précise.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{images/sequence_diagram.png}
+\caption{Exemple de diagramme de séquence}
+\end{figure}
+
+\subsection{Diagramme d’activités}
+
+Le diagramme d’activités représente le déroulement d’un processus ou d’un scénario métier.
+
+Il permet de visualiser les actions, les conditions, les décisions et les flux d’exécution.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{images/activity_diagram.png}
+\caption{Exemple de diagramme d'activités}
+\end{figure}
+
+
+\section{Architecture d’une application web moderne}
+
+Les applications web modernes sont généralement développées selon une architecture multicouche permettant de séparer les responsabilités entre les différents composants du système.
+
+Cette architecture facilite la maintenance, l’évolution et la réutilisation du code.
+
+\subsection{Architecture MVC (Model - View - Controller)}
+
+L’architecture MVC est un patron de conception permettant de séparer les données, l’interface utilisateur et la logique de traitement.
+
+\subsubsection{Principe de MVC}
+
+Le modèle MVC repose sur trois composants :
+
+\begin{itemize}
+\item \textbf{Model} : représente les données et la logique métier 
+\item \textbf{View} : représente l’interface utilisateur 
+\item \textbf{Controller} : assure la communication entre le modèle et la vue.
+\end{itemize}
+
+\subsubsection{Fonctionnement}
+
+Lorsqu’un utilisateur effectue une action :
+
+\begin{itemize}
+\item La vue transmet la requête au contrôleur 
+\item Le contrôleur traite la demande 
+\item Le modèle accède aux données 
+\item Les résultats sont retournés à la vue.
+\end{itemize}
+
+\subsubsection{Schéma MVC}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{images/mvc_architecture.png}
+\caption{Architecture MVC}
+\end{figure}
+
+\subsection{Architecture 3-Tiers (Three-Tier Architecture)}
+
+L’architecture 3-tiers est une architecture logicielle largement utilisée dans les applications web modernes. Elle consiste à séparer une application en trois couches indépendantes afin d’améliorer la maintenance, la sécurité et l’évolutivité du système.
+
+Les trois couches principales sont :
+
+\begin{itemize}
+    \item \textbf{Présentation (Presentation Layer)} : interface utilisateur permettant l’interaction avec le système.
+    
+    \item \textbf{Logique Métier (Business Layer)} : contient les traitements, les règles métier et les services de l’application.
+    
+    \item \textbf{Accès aux Données (Data Layer)} : assure la communication avec la base de données.
+\end{itemize}
+
+Cette séparation permet de modifier une couche sans impacter directement les autres couches du système.
+
+\subsubsection{Fonctionnement}
+
+Lorsqu’un utilisateur effectue une action :
+
+\begin{enumerate}
+    \item La couche Présentation reçoit la requête.
+    \item La couche Métier traite les données et applique les règles de gestion.
+    \item La couche Données interagit avec la base de données.
+    \item Les résultats sont retournés à la couche Présentation pour affichage.
+\end{enumerate}
+
+\subsubsection{Lien entre MVC et l’architecture 3-Tiers}
+
+MVC et l’architecture 3-tiers sont complémentaires.
+
+\begin{itemize}
+    \item La couche Présentation correspond principalement à la Vue (View).
+    \item La couche Métier regroupe les Contrôleurs (Controller) et les Services.
+    \item La couche Données correspond aux entités et aux mécanismes d’accès aux données.
+\end{itemize}
+
+Dans une application Spring Boot moderne, MVC est généralement implémenté à l’intérieur d’une architecture 3-tiers.
+
+\begin{figure}[H]
+\centering
+\fbox{
+\begin{minipage}{0.75\textwidth}
+\centering
+Présentation (Frontend)\\
+$\downarrow$\\
+Logique Métier (Services Spring Boot)\\
+$\downarrow$\\
+Accès aux Données (Base de données)
+\end{minipage}
+}
+\caption{Architecture 3-Tiers}
+\end{figure}
+
+\subsection{Frontend}
+
+Le Frontend représente la partie visible de l’application avec laquelle l’utilisateur interagit directement.
+
+Il assure l’affichage des données, la navigation ainsi que l’expérience utilisateur.
+
+Le développement Frontend repose généralement sur plusieurs technologies complémentaires :
+
+\subsubsection{Langages utilisés}
+
+\begin{itemize}
+    \item \textbf{HTML} : permet de structurer le contenu web ;
+    \item \textbf{CSS} : permet de définir la présentation graphique et la mise en forme ;
+    \item \textbf{TypeScript} : langage basé sur JavaScript qui apporte un typage statique et facilite la maintenance du code.
+\end{itemize}
+
+\subsubsection{Frameworks et bibliothèques}
+
+\begin{itemize}
+    \item \textbf{Angular} : framework Frontend développé par Google permettant la création d’applications web dynamiques et modulaires ;
+    \item \textbf{Tailwind CSS} : framework CSS fournissant un ensemble de classes utilitaires pour concevoir rapidement des interfaces modernes et responsives.
+\end{itemize}
+
+L’utilisation combinée de TypeScript, Angular et Tailwind CSS permet de développer des interfaces performantes, maintenables et adaptées aux besoins des applications web modernes.
+
+\subsection{Backend}
+
+Le Backend (ou partie serveur) représente la couche centrale d’une application web. 
+Il est responsable de la gestion des données, du traitement des règles métier, de la sécurité ainsi que de la communication avec la base de données.
+
+Contrairement au Frontend qui est visible par l’utilisateur, le Backend fonctionne en arrière-plan et traite toutes les requêtes envoyées par l’interface utilisateur.
+
+Dans une architecture moderne, le Backend joue un rôle essentiel dans :
+\begin{itemize}
+    \item le traitement des requêtes HTTP ;
+    \item la gestion des utilisateurs et de l’authentification ;
+    \item la communication avec la base de données ;
+    \item la mise à disposition d’API pour le Frontend.
+\end{itemize}
+
+\subsubsection{Technologies utilisées côté Backend}
+
+Dans les environnements professionnels, plusieurs technologies peuvent être utilisées pour développer le Backend, notamment :
+
+\begin{itemize}
+    \item Java avec Spring Boot ;
+    \item Node.js ;
+    \item Python (Django / Flask) ;
+    \item PHP (Laravel).
+\end{itemize}
+
+Dans ce projet, nous nous intéressons principalement à Java avec le framework \textbf{Spring Boot}.
+
+\subsubsection{Spring Boot}
+
+Spring Boot est un framework Java open source permettant de développer rapidement des applications web et des API REST \cite{ref13}.
+
+Il repose sur le framework Spring et introduit le concept de \textbf{configuration automatique (auto-configuration)}, ce qui réduit fortement le temps de configuration des projets.
+
+Spring Boot est largement utilisé dans les architectures modernes de type microservices.
+
+Ses principaux avantages sont :
+\begin{itemize}
+    \item réduction du temps de configuration initiale ;
+    \item architecture prête pour la production ;
+    \item serveur embarqué (Tomcat, Jetty ou Undertow) ;
+    \item support natif des API REST ;
+    \item intégration facile avec les bases de données et ORM (JPA/Hibernate).
+\end{itemize}
+
+Dans ce projet, Spring Boot est utilisé comme couche backend afin de gérer la logique métier et d’exposer des API consommées par le frontend.
+
+
+\subsubsection{Exemple simple d’API REST avec Spring Boot}
+
+Un Backend Spring Boot peut exposer une API très simple comme suit :
+
+\begin{verbatim}
+@RestController
+public class HelloController {
+
+    @GetMapping("/")
+    public String home() {
+        return "Bonjour depuis le Backend Spring Boot !";
+    }
+}
+\end{verbatim}
+
+Dans cet exemple :
+\begin{itemize}
+    \item \texttt{@RestController} définit une classe de type API REST ;
+    \item \texttt{@GetMapping("/")} définit une route HTTP GET ;
+    \item la méthode retourne une réponse texte au client.
+\end{itemize}
+
+\subsubsection{Lien avec la base de données}
+
+Le Backend communique souvent avec une base de données relationnelle afin de stocker et récupérer les informations.
+
+Par exemple, dans les projets professionnels, on utilise souvent des SGBD comme :
+ou MySQL.
+
+Le Backend agit alors comme un intermédiaire entre le Frontend et la base de données, en garantissant la sécurité et la cohérence des données.
+
+\subsection{Base de données}
+
+La base de données constitue le composant chargé du stockage et de la gestion des informations manipulées par l’application.
+
+\subsubsection{Base de données relationnelle (SQL)}
+
+Une base de données relationnelle organise les données sous forme de tables composées de lignes et de colonnes.
+
+Elle utilise le langage \textbf{SQL (Structured Query Language)} pour manipuler les données.
+
+\textbf{Caractéristiques principales :}
+\begin{itemize}
+    \item Structure en tables relationnelles 
+    \item Relations entre les tables (clés primaires et étrangères) 
+    \item Forte cohérence des données 
+    \item Utilisation de requêtes SQL.
+\end{itemize}
+
+\textbf{Exemples :}
+\begin{itemize}
+    \item MySQL
+    \item Oracle Database
+    \item PostgreSQL
+    \item SQL Server
+\end{itemize}
+
+\subsubsection{Oracle Database}
+Oracle Database est un système de gestion de base de données relationnelle largement utilisé dans les grandes entreprises \cite{ref14}.
+
+Il offre :
+
+\begin{itemize}
+\item Une haute disponibilité 
+\item Une sécurité avancée 
+\item D’excellentes performances 
+\item Une grande capacité de stockage 
+\item Une forte fiabilité pour les applications critiques.
+\end{itemize}
+
+\subsubsection{Base de données non relationnelle (NoSQL)}
+
+Les bases de données NoSQL sont utilisées pour gérer des données non structurées ou semi-structurées.
+
+Elles sont adaptées aux applications modernes nécessitant une grande flexibilité et une scalabilité élevée.
+
+\textbf{Caractéristiques principales :}
+\begin{itemize}
+    \item Structure flexible (documents, clés-valeurs, graphes) 
+    \item Haute performance pour les grandes quantités de données 
+    \item Scalabilité horizontale 
+    \item Absence de schéma fixe.
+\end{itemize}
+
+\textbf{Exemples :}
+\begin{itemize}
+    \item MongoDB
+    \item Firebase
+    \item Cassandra
+    \item Redis
+\end{itemize}
+
+\subsubsection{Outils utilisés}
+
+\begin{itemize}
+    \item SQL Developer : gestion des bases de données relationnelles 
+    \item MongoDB Compass : interface graphique pour NoSQL 
+    \item Postman : test des API connectées aux bases de données.
+\end{itemize}
+\section{Outils de développement}
+
+Les projets modernes utilisent plusieurs outils permettant d'améliorer la productivité et la qualité du développement.
+
+\subsection{Environnements de développement (IDE)}
+
+\begin{itemize}
+    \item IntelliJ IDEA
+    \item Eclipse
+    \item Visual Studio Code
+\end{itemize}
+
+\subsection{Frameworks et technologies}
+
+\begin{itemize}
+    \item Spring Boot
+    \item Angular
+    \item Tailwind CSS
+\end{itemize}
+
+\subsection{Outils de gestion des bases de données}
+
+\begin{itemize}
+    \item Oracle Database
+    \item SQL Developer
+    \item MongoDB Compass
+\end{itemize}
+
+\subsection{Outils de test et de conception}
+
+\begin{itemize}
+    \item Postman
+    \item Figma
+\end{itemize}
+
+\subsection{Outils de gestion de projet}
+
+\begin{itemize}
+    \item OpenProject
+\end{itemize}
+
+\subsection{Outils de gestion de versions}
+
+\begin{itemize}
+    \item \textbf{Git} : système de gestion de versions distribué permettant de suivre les modifications du code source.
+    
+    \item \textbf{GitHub} : plateforme d'hébergement de dépôts Git facilitant la collaboration entre développeurs.
+    
+    \item \textbf{GitLab} : plateforme de gestion de code source intégrant Git ainsi que des fonctionnalités DevOps et CI/CD.
+\end{itemize}
+
+
+\section*{Transition vers la réalisation}
+
+Après avoir présenté les technologies, les méthodologies et les architectures utilisées dans le développement des systèmes d’information modernes, le chapitre suivant sera consacré à la mise en pratique de ces concepts à travers la réalisation d’un projet concret basé sur Spring Boot.
+
+% ================= chapter 3  =================
+
+\chapter{Réalisation du projet (Installation et mise en place de Spring Boot)}
+
+\textbf{Introduction}
+
+Ce chapitre présente la phase de réalisation du projet, qui consiste principalement en la mise en place de l’environnement de développement Java et Spring Boot. Cette étape comprend l’installation des outils nécessaires, la création du projet ainsi que son exécution et sa première configuration.
+\section{Contexte de réalisation}
+
+Dans un contexte professionnel, la mise en place d’un projet Spring Boot suit une démarche structurée qui commence par l’installation des outils de base (JDK, Maven), suivie de la génération du projet, puis de son exécution et de sa validation.
+
+Cette approche permet de garantir :
+\begin{itemize}
+    \item la reproductibilité de l’environnement de développement ;
+    \item la cohérence des dépendances ;
+    \item la standardisation de l’architecture du projet ;
+    \item la facilité de maintenance et d’évolution.
+\end{itemize}
+
+\subsection{Installation de l’environnement de développement}
+
+\subsection{Installation du JDK (Java Development Kit)}
+
+Dans un premier temps, le Java Development Kit (JDK) a été installé afin de permettre la compilation et l’exécution des applications Java.
+
+Après l’installation, la variable d’environnement \textbf{JAVA\_HOME} a été configurée pour pointer vers le répertoire du JDK. Cette configuration permet aux outils comme Maven et Spring Boot de détecter correctement Java.
+
+\subsection{Installation de Maven}
+
+Apache Maven a été installé afin de gérer le cycle de vie du projet ainsi que les dépendances.
+
+Les étapes de configuration sont les suivantes :
+\begin{itemize}
+    \item Extraction de Maven dans un répertoire local
+    \item Création de la variable d’environnement \textbf{MAVEN\_HOME}
+    \item Ajout du dossier \texttt{bin} de Maven dans la variable \textbf{PATH}
+\end{itemize}
+
+La vérification de l’installation a été effectuée à l’aide de la commande :
+
+\begin{verbatim}
+mvn -v
+\end{verbatim}
+
+Le résultat a confirmé que Maven est correctement installé et relié à Java.
+
+\section{Création du projet Spring Boot}
+
+Le projet Spring Boot a été généré à l’aide de \textbf{Spring Initializr} avec la configuration suivante :
+
+\begin{itemize}
+    \item Type de projet : Maven
+    \item Langage : Java
+    \item Version Spring Boot : 3.5.14
+    \item Packaging : JAR
+    \item Version Java : 21
+    \item Dépendance : Spring Web
+\end{itemize}
+
+Une fois généré, le projet a été importé dans Visual Studio Code pour le développement.
+
+\section{Architecture du projet Spring Boot}
+
+Le projet généré suit une architecture standard basée sur Maven et Spring Boot.
+
+On retrouve principalement :
+\begin{itemize}
+    \item \textbf{Controller} : gestion des requêtes HTTP ;
+    \item \textbf{Service} : logique métier ;
+    \item \textbf{Repository} : accès aux données ;
+    \item \textbf{Model} : représentation des entités.
+\end{itemize}
+
+Cette séparation respecte le principe de \textbf{séparation des responsabilités (Separation of Concerns)}.
+
+\section{Construction et compilation du projet}
+
+Le projet a été compilé à l’aide du Maven Wrapper avec la commande :
+
+\begin{verbatim}
+mvnw.cmd install
+\end{verbatim}
+
+Durant cette étape, plusieurs phases du cycle de vie Maven ont été exécutées :
+
+\subsection{Phase de compilation}
+Le code source Java a été compilé en bytecode.
+
+\subsection{Phase de test}
+Les tests unitaires ont été détectés mais désactivés à l’aide de l’option :
+\texttt{-DskipTests=true}.
+
+\subsection{Phase de packaging}
+L’application a été empaquetée sous forme de fichier exécutable :
+
+\begin{verbatim}
+target/demo-0.0.1-SNAPSHOT.jar
+\end{verbatim}
+
+\subsection{Repackaging Spring Boot}
+Spring Boot a automatiquement enrichi le fichier JAR avec :
+\begin{itemize}
+    \item Les dépendances du projet
+    \item Le serveur Tomcat embarqué
+\end{itemize}
+
+Cela permet d’exécuter l’application sans configuration externe de serveur.
+
+\subsection{Installation locale}
+L’artefact généré a été installé dans le dépôt Maven local :
+
+\begin{verbatim}
+C:\Users\youssef\.m2\repository
+\end{verbatim}
+
+\section{Résultat de la construction}
+
+La compilation s’est terminée avec succès avec le message :
+
+\textbf{BUILD SUCCESS}
+
+Cela confirme que :
+\begin{itemize}
+    \item Le projet a été correctement compilé
+    \item Les dépendances ont été résolues
+    \item La configuration Spring Boot est valide
+\end{itemize}
+
+\section{Exécution et test de l’application}
+
+\subsection{Lancement de l’application}
+
+L’application a été lancée à l’aide de la commande :
+
+\begin{verbatim}
+mvn spring-boot:run
+\end{verbatim}
+
+Le serveur Tomcat embarqué a démarré avec succès sur le port \textbf{8080}.
+
+\subsection{Premier test}
+
+Le premier test a été effectué en accédant à l’adresse :
+
+\begin{verbatim}
+http://localhost:8080
+\end{verbatim}
+
+Le résultat affiché était une page d’erreur \textbf{Whitelabel Error Page (404)}.
+
+\subsection{Cause de l’erreur}
+
+Cette erreur est due à l’absence de route définie pour le chemin \texttt{/}.  
+Bien que l’application soit correctement exécutée, aucun contrôleur n’avait encore été implémenté.
+
+\subsection{Résultat final}
+
+Après ajout d’un contrôleur REST et redémarrage de l’application, le résultat final est le suivant :
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{images/spring_boot_test.jpeg}
+\caption{Test de l’application Spring Boot sur le navigateur}
+\label{fig:springboot_test}
+\end{figure}
+
+L’accès à l’adresse :
+
+\begin{verbatim}
+http://localhost:2006
+\end{verbatim}
+
+affiche désormais :
+
+\textbf{Bonjour Spring Boot !}
+
+
+\subsection{Cause de l’erreur}
+
+Cette erreur est due à l’absence de route définie pour le chemin \texttt{/}.  
+Bien que l’application soit correctement exécutée, aucun contrôleur n’avait encore été implémenté.
+
+\section{Ajout d’un contrôleur REST}
+
+Afin de résoudre ce problème, un contrôleur REST a été créé :
+
+\begin{verbatim}
+@RestController
+public class HelloController {
+
+    @GetMapping("/")
+    public String home() {
+        return "Bonjour Spring Boot !";
+    }
+}
+\end{verbatim}
+
+
+\end{document}

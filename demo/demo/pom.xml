@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" 
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    
+    <!-- 
+    ============================================================
+    POMM XML - FICHIER DE CONFIGURATION MAVEN
+    ============================================================
+    Ce fichier gère:
+    - Les dépendances (bibliothèques)
+    - La compilation
+    - L'empaquetage de l'application
+    ============================================================
+    -->
+    
+    <modelVersion>4.0.0</modelVersion>
+    <!-- Version du modèle POM (toujours 4.0.0) -->
+    
+    <!-- 
+    ============================================================
+    PARENT - SPRING BOOT STARTER PARENT
+    ============================================================
+    Hérite de la configuration par défaut de Spring Boot.
+    Ça nous évite de définir manuellement les versions des 
+    dépendances Spring. Spring Boot 3.5.14 est la version 
+    utilisée ici.
+    ============================================================
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.14</version>
+        <relativePath/>
+    </parent>
+    
+    <!-- 
+    ============================================================
+    IDENTITÉ DU PROJET
+    ============================================================
+    - groupId : identifiant de l'organisation (comme un nom de domaine inversé)
+    - artifactId : nom du projet
+    - version : version actuelle (SNAPSHOT = en développement)
+    ============================================================
+    -->
+    <groupId>com.example</groupId>
+    <artifactId>demo</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>demo</name>
+    <description>Demo project for Spring Boot</description>
+
+    <!-- 
+    ============================================================
+    PROPRIÉTÉS
+    ============================================================
+    Définit la version de Java utilisée (Java 21)
+    ============================================================
+    -->
+    <properties>
+        <java.version>21</java.version>
+    </properties>
+
+    <!-- 
+    ============================================================
+    DÉPENDANCES
+    ============================================================
+    Toutes les bibliothèques nécessaires au projet.
+    Maven les télécharge automatiquement depuis le dépôt central.
+    ============================================================
+    -->
+    <dependencies>
+        
+        <!-- 
+        ============================================================
+        SPRING WEB
+        ============================================================
+        Permet de créer des API REST.
+        Fournit:
+        - @RestController
+        - @GetMapping, @PostMapping, etc.
+        - Tomcat (serveur web embarqué)
+        ============================================================
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- 
+        ============================================================
+        SPRING DATA JPA
+        ============================================================
+        PERMET DE TRAVAILLER AVEC DES BASES DE DONNÉES.
+        ============================================================
+        Fournit:
+        - @Entity : pour déclarer une classe comme table
+        - @Table : pour nommer la table
+        - @Id : pour la clé primaire
+        - @GeneratedValue : pour l'auto-incrémentation
+        - @Column : pour configurer les colonnes
+        - Hibernate : l'ORM (Object-Relational Mapping)
+        
+        SANS CETTE DÉPENDANCE, ON A L'ERREUR:
+        "package jakarta.persistence does not exist"
+        ============================================================
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+        <!-- 
+        ============================================================
+        H2 DATABASE
+        ============================================================
+        Base de données en mémoire (RAM).
+        Parfaite pour le développement et les tests.
+        - Les données sont perdues quand l'application s'arrête
+        - Interface web accessible sur /h2-console
+        - Ne nécessite pas d'installation
+        ============================================================
+        -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope> <!-- scope = runtime signifie qu'elle est utilisée seulement à l'exécution -->
+        </dependency>
+
+        <!-- 
+        ============================================================
+        SPRING BOOT TEST
+        ============================================================
+        Fournit des outils pour les tests unitaires.
+        (JUnit, Mockito, etc.)
+        ============================================================
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope> <!-- scope = test = utilisé seulement pendant les tests -->
+        </dependency>
+        
+    </dependencies>
+
+    <!-- 
+    ============================================================
+    CONFIGURATION DE LA COMPILATION
+    ============================================================
+    Plugin Spring Boot Maven :
+    - Permet de créer un JAR exécutable
+    - Inclut le serveur Tomcat dans le JAR
+    - Permet la commande : mvn spring-boot:run
+    ============================================================
+    -->
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+    
+</project>
